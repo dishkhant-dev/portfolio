@@ -2,6 +2,9 @@ import React from "react"
 import type { Metadata, Viewport } from 'next'
 import { Inter, JetBrains_Mono } from 'next/font/google'
 
+import { SpeedInsights } from "@vercel/speed-insights/next";
+import { Analytics } from "@vercel/analytics/next";
+
 import './globals.css'
 
 const inter = Inter({
@@ -31,7 +34,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
-      <body className="noise-overlay font-sans antialiased">{children}</body>
+      <body className="noise-overlay font-sans antialiased">
+        <Analytics />
+        <SpeedInsights />
+        {children}
+      </body>
     </html>
   )
 }
