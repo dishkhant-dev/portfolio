@@ -6,9 +6,8 @@ import { useEffect, useState, useCallback } from "react"
 import { Github, Linkedin, ArrowDown, Mail, Sparkles } from "lucide-react"
 
 const roles = [
-  "Full Stack Developer",
-  "Next.js Developer",
   "MERN Stack Developer",
+  "Next.js Developer",
 ]
 
 function FloatingParticle({ delay, x, y, size }: { delay: number; x: number; y: number; size: number }) {
@@ -172,7 +171,7 @@ export function HeroSection() {
 
         {/* CTAs */}
         <div
-          className="animate-fade-in-up mb-14 flex flex-wrap items-center justify-center gap-4"
+          className="animate-fade-in-up mb-6 sm:mb-14 flex flex-wrap items-center justify-center gap-4"
           style={{ animationDelay: "0.8s", opacity: 0 }}
         >
           <a

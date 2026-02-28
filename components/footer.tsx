@@ -28,7 +28,7 @@ export function Footer() {
               {"<AC />"}
             </a>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">
-              Full Stack Developer crafting performant, scalable web applications with modern technologies.
+              MERN Stack Developer crafting performant, scalable web applications with modern technologies.
             </p>
           </div>
 

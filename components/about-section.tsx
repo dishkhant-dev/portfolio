@@ -75,18 +75,12 @@ export function AboutSection() {
             <div className="space-y-5 text-muted-foreground leading-relaxed">
               <p className="text-base md:text-lg">
                 {"I'm a passionate "}
-                <span className="text-foreground font-medium">Full Stack Web Developer</span>
+                <span className="text-foreground font-medium">MERN Stack Developer</span>
                 {" focused on building modern and responsive web applications. My journey into development started with curiosity about how websites work, which quickly turned into a strong interest in creating real-world digital products."}
               </p>
 
               <p>
-                {"I primarily work with "}
-                <span className="text-foreground font-medium">Next.js</span>
-                {" and "}
-                <span className="text-foreground font-medium">React.js</span>
-                {", and I am actively strengthening my backend skills using "}
-                <span className="text-foreground font-medium">Node.js, Express.js, and MongoDB</span>
-                {". I enjoy learning by building projects, solving practical problems, and continuously improving my coding practices."}
+                {"I enjoy learning by building projects, solving practical problems, and continuously improving my coding practices."}
               </p>
 
               <p>

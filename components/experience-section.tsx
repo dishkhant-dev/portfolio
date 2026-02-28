@@ -7,22 +7,22 @@ import { ExternalLink, Briefcase } from "lucide-react"
 const experiences = [
   {
     period: "February 2025 - Present",
-    role: "Full Stack Developer",
+    role: "MERN Stack Developer",
     company: "Digieagle Inc",
     companyUrl: "https://digieagleinc.com",
     description:
-      "I am currently working as a Full Stack Developer at Digieagle Inc, where I am responsible for developing and maintaining web applications.",
+      "I am currently working as a MERN Stack Developer at Digieagle Inc, where I am responsible for developing and maintaining web applications.",
     technologies: ["Next.js", "Express.js", "TypeScript", "Zustand", "Tailwind CSS"],
     highlight: true,
   },
   {
     period: "July 2024 - December 2024",
-    role: "Frontend Developer",
+    role: "React Developer",
     company: "Cipher Craft™ Pvt. Ltd.",
     companyUrl: "https://ciphercraft.co",
     description:
       "Contributed to building and maintaining responsive web applications and dashboard interfaces using React.js. Integrated real-time data visualization features and assisted in enhancing application performance. Collaborated with the development team to migrate parts of the projects.",
-    technologies: ["Next.js", "React.js", "TypeScript", "Redux Toolkit", "Tailwind CSS"],
+    technologies: ["React.js", "TypeScript", "Redux Toolkit", "Tailwind CSS"],
     highlight: false,
   },
 ]

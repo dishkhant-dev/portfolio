@@ -77,7 +77,7 @@ export function ContactSection() {
               </div>
               <div>
                 <div className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">Location</div>
-                <div className="font-mono text-sm text-foreground">Rajkot, Gujrat</div>
+                <div className="font-mono text-sm text-foreground">Rajkot, Gujarat, India</div>
               </div>
             </div>
 
