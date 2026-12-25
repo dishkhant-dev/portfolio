@@ -19,6 +19,9 @@
       "react": "recommended"
     },
     "rules": {
+      "style": {
+        "noDescendingSpecificity": "off"
+      },
       "suspicious": {
         "noConsole": {
           "level": "error",

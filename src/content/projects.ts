@@ -1,51 +1,81 @@
+export type ModelName = "chess" | "record" | "calendar" | "candles" | "crate";
+
 export type Project = {
+  /** Used in the address, such as /#socketmate. */
+  id: string;
   name: string;
-  size: "Large" | "Small" | "In progress";
-  /** What it does and why it exists, in one or two sentences. */
+  status: string;
   text: string;
+  points: string[];
   tools: string[];
-  /** Its drawing in `project-art.tsx`. Without one, the card gets a plain drawing. */
-  art?: "calendar" | "chess" | "sound" | "shop" | "candles";
-  /** Public code or a live page. Leave out for private work. */
-  href?: string;
+  /** Its 3D model in `src/world/models.ts`. Without one it gets a crate. */
+  model?: ModelName;
+  live?: string;
+  code?: string;
 };
 
-/** To add a project, add it here. */
+/** Large projects. Each one fills a screen and has its own 3D model. To add one, add it here. */
 export const projects: Project[] = [
   {
+    id: "socketmate",
     name: "SocketMate",
-    size: "Large",
-    text: "Live chess with free game reviews. The Stockfish engine runs in the browser and rates every move.",
-    tools: ["Next.js", "Socket.IO", "Stockfish"],
-    art: "chess",
+    status: "Large project, 2026",
+    text: "Live chess with free game reviews. Other sites charge for reviews, so I built my own.",
+    points: [
+      "Finds an opponent and plays each move live",
+      "Stockfish runs in the browser and rates every move, from brilliant to blunder",
+      "Reviews games from other sites too, and charts your rating",
+    ],
+    tools: ["Next.js", "Socket.IO", "Express.js", "Prisma", "Stockfish"],
+    model: "chess",
   },
   {
+    id: "yo-music",
     name: "Yo Music",
-    size: "Large",
-    text: "My own music app. It plays my songs offline, with synced lyrics, crossfade and no ads.",
-    tools: ["Next.js", "Cloudflare R2", "PWA"],
-    art: "sound",
+    status: "Large project, 2026",
+    text: "My own music app. It streams the songs I upload and installs on my phone, with no ads.",
+    points: [
+      "Plays songs offline",
+      "Synced lyrics and crossfade between songs",
+      "Uploads whole folders and reads each song’s details",
+    ],
+    tools: ["Next.js", "TypeScript", "Drizzle", "Cloudflare R2", "PWA"],
+    model: "record",
   },
   {
+    id: "ipo-daybook",
     name: "IPO Daybook",
-    size: "Large",
-    text: "Follows Indian IPOs for a private group of friends and checks allotment for each saved PAN.",
-    tools: ["Next.js", "Turso", "Web push"],
-    art: "calendar",
+    status: "Large project, 2026",
+    text: "One place for a private group of friends to follow Indian IPOs.",
+    points: [
+      "Tracks mainboard and SME IPOs from opening to listing",
+      "Checks allotment for each saved PAN, and keeps PANs encrypted",
+      "Sends alerts to your phone and makes a backup every night",
+    ],
+    tools: ["Next.js", "TypeScript", "Turso", "Web push", "Playwright"],
+    model: "calendar",
   },
   {
+    id: "swingos",
     name: "SwingOS",
-    size: "In progress",
+    status: "Building it now",
     text: "A private research tool for testing swing trading rules before using money.",
-    tools: ["Next.js", "Bun", "SQLite"],
-    art: "candles",
+    points: [
+      "Made for Indian (NSE) stocks",
+      "Built to test each trading rule on past prices first",
+      "Never places an order by itself. I do that by hand",
+    ],
+    tools: ["Next.js", "TypeScript", "Bun", "SQLite"],
+    model: "candles",
   },
+];
+
+/** Small projects. They share one screen. */
+export const smallProjects: Pick<Project, "name" | "text" | "tools" | "live" | "code">[] = [
   {
     name: "Shop.co",
-    size: "Small",
     text: "A clothing shop’s home and cart pages, built from a Figma design.",
     tools: ["Next.js", "Tailwind CSS"],
-    art: "shop",
-    href: "https://github.com/dishkhant-dev/ecommerce-app",
+    code: "https://github.com/dishkhant-dev/ecommerce-app",
   },
 ];

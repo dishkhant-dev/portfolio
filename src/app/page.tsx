@@ -1,177 +1,288 @@
+import type { ReactNode } from "react";
 import { CommandMenu } from "@/components/command-menu";
-import { PageSpeed } from "@/components/page-speed";
-import { ProjectArt } from "@/components/project-art";
-import { Stack } from "@/components/stack";
-import { COUNTED, education, experience, profile, skills } from "@/content/profile";
-import { projects } from "@/content/projects";
+import { ContactForm } from "@/components/contact-form";
+import { Count } from "@/components/count";
+import { SiteNav } from "@/components/site-nav";
+import { SkillList } from "@/components/skill-list";
+import { Stage } from "@/components/stage";
+import { TypedRole } from "@/components/typed-role";
+import { education, experience, profile, ribbon, stats, strengths } from "@/content/profile";
+import { projects, smallProjects } from "@/content/projects";
 
-const NAV = ["About", "Experience", "Skills", "Projects", "Education", "Contact"];
+/** The 3D model stands on one side of each section and the words on the other. */
+function Scene({
+  id,
+  side,
+  label,
+  children,
+}: {
+  id: string;
+  side: "left" | "right";
+  label: string;
+  children: ReactNode;
+}) {
+  return (
+    <section id={id} data-side={side} aria-labelledby={label}>
+      <div className="space" />
+      <div className="words">{children}</div>
+    </section>
+  );
+}
 
-export default function HomePage() {
+function Tools({ tools }: { tools: string[] }) {
+  return (
+    <ul className="tools">
+      {tools.map((tool) => (
+        <li key={tool}>{tool}</li>
+      ))}
+    </ul>
+  );
+}
+
+function Socials() {
   return (
     <>
+      <a href={profile.github}>GitHub</a>
+      <a href={profile.linkedin}>LinkedIn</a>
+    </>
+  );
+}
+
+/** About stands on the right, and every section after it changes sides. */
+const sideOf = (position: number) => (position % 2 ? "left" : "right");
+
+export default function HomePage() {
+  const after = projects.length + 2;
+  return (
+    <>
+      <Stage />
       <header>
         <nav aria-label="Main">
           <a href="#top" className="logo" aria-label="Dish Khant, back to top">
-            DK
+            {"<DK />"}
           </a>
-          <div>
-            {NAV.map((name) => (
-              <a key={name} href={`#${name.toLowerCase()}`}>
-                {name}
-              </a>
-            ))}
-          </div>
+          <SiteNav />
+          <a className="resume" href="/resume">
+            Resume
+          </a>
           <CommandMenu />
         </nav>
+        <div className="progress" />
       </header>
-      <main id="top">
-        <section className="hero">
+      <main>
+        <section id="top" aria-labelledby="title">
+          <h1 id="title">
+            <span>Dish</span> <span>Khant</span>
+          </h1>
           <div className="intro">
-            <h1>{profile.name}</h1>
-            <p className="role">{profile.role}</p>
-            <p className="pitch">
-              I build web apps all the way through: the screen you touch, the server behind it and
-              the data underneath.
-            </p>
-            <p className="actions">
-              <a className="button" href="#projects">
-                See my projects
-              </a>
-              <a className="button quiet" href="#contact">
-                Contact me
-              </a>
-            </p>
-            <p className="now">
-              Working at {experience[0]?.company} in {profile.place}
-            </p>
-          </div>
-          <Stack />
-        </section>
-
-        <PageSpeed />
-
-        <section id="about" className="split">
-          <h2>About</h2>
-          <div>
-            <p className="big">
-              I got into development because I wanted to know how websites work. Now I build them
-              for work, and for myself.
-            </p>
-            <p>
-              Most of my own projects start with something I need. I wanted free reviews of my chess
-              games, a music player without ads, and one place for my friends to follow IPOs. So I
-              built them. I work mainly with Next.js, React and TypeScript.
-            </p>
+            <div>
+              <p className="available">{profile.available}</p>
+              <TypedRole roles={profile.roles} />
+            </div>
+            <p>{profile.intro}</p>
+            <div>
+              <p className="actions">
+                <a className="button" href="#projects">
+                  View my work
+                </a>
+                <a className="button quiet" href="#contact">
+                  Get in touch
+                </a>
+              </p>
+              <p className="find">
+                <Socials />
+                <a href="#about">Scroll down</a>
+              </p>
+            </div>
           </div>
         </section>
 
-        <section id="experience" className="split">
-          <h2>Experience</h2>
-          <ol className="log">
+        <Scene id="about" side={sideOf(0)} label="about-title">
+          <h2 id="about-title">About me</h2>
+          <p className="lead">{profile.about[0]}</p>
+          {profile.about.slice(1).map((text) => (
+            <p key={text}>{text}</p>
+          ))}
+          <p className="actions">
+            <span>{profile.place}</span>
+            <a className="button quiet" href="/resume">
+              Download resume
+            </a>
+          </p>
+          <dl className="stats">
+            {stats.map(({ value, after, label }) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>
+                  {typeof value === "number" ? <Count to={value} /> : value}
+                  {after}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <figure className="code">
+            <figcaption>developer.ts</figcaption>
+            <pre>
+              <code>
+                <span>
+                  <b>const</b> developer: Developer = {"{"}
+                </span>
+                <span>
+                  {"  "}name: <i>"{profile.name}"</i>,
+                </span>
+                <span>
+                  {"  "}role: <i>"Full Stack Developer"</i>,
+                </span>
+                <span>
+                  {"  "}techStack: [<i>"Next.js"</i>, <i>"React"</i>, <i>"Express.js"</i>,
+                </span>
+                <span>
+                  {"    "}
+                  <i>"Node.js"</i>, <i>"MongoDB"</i>],
+                </span>
+                <span>
+                  {"  "}speciality: <i>"Full stack web apps, modern UI"</i>,
+                </span>
+                <span>
+                  {"  "}mindset: <i>"Clean code, speed, scale"</i>,
+                </span>
+                <span>
+                  {"  "}coffee: <em>true</em>,
+                </span>
+                <span>{"};"}</span>
+              </code>
+            </pre>
+          </figure>
+          <ul className="strengths">
+            {strengths.map(({ title, text }) => (
+              <li key={title}>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ul>
+        </Scene>
+
+        <Scene id="skills" side={sideOf(1)} label="skills-title">
+          <h2 id="skills-title">My toolkit</h2>
+          <p className="lead">
+            Each tower is a skill, and its height is my own rating out of 100. Pick one to find it.
+          </p>
+          <SkillList />
+        </Scene>
+
+        <div className="ribbon">
+          <p>{ribbon.join("  /  ")}</p>
+        </div>
+
+        <div id="projects" className="projects">
+          {projects.map(({ id, name, status, text, points, tools, live, code }, i) => (
+            <Scene key={id} id={id} side={sideOf(i + 2)} label={`${id}-title`}>
+              <p className="status">{status}</p>
+              <h2 id={`${id}-title`}>{name}</h2>
+              <p className="lead">{text}</p>
+              <ul className="points">
+                {points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+              <Tools tools={tools} />
+              {(live || code) && (
+                <p className="actions">
+                  {live && (
+                    <a className="button" href={live}>
+                      Open {name}
+                    </a>
+                  )}
+                  {code && (
+                    <a className="button quiet" href={code}>
+                      See the code
+                    </a>
+                  )}
+                </p>
+              )}
+            </Scene>
+          ))}
+          <Scene id="smaller" side={sideOf(after)} label="smaller-title">
+            <h2 id="smaller-title">Smaller projects</h2>
+            <p className="lead">Things I built to practise or try an idea.</p>
+            <ul className="small">
+              {smallProjects.map(({ name, text, tools, live, code }) => (
+                <li key={name}>
+                  <h3>{name}</h3>
+                  <p>{text}</p>
+                  <Tools tools={tools} />
+                  <p className="actions">
+                    {live && <a href={live}>Open {name}</a>}
+                    {code && <a href={code}>See the code</a>}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </Scene>
+        </div>
+
+        <Scene id="experience" side={sideOf(after + 1)} label="experience-title">
+          <h2 id="experience-title">Experience</h2>
+          <ol className="jobs">
             {experience.map(({ role, company, url, from, to, text, tools }) => (
-              <li key={company} className={to ? undefined : "current"}>
-                <p className="when">
-                  {from} – {to ?? "now"}
+              <li key={company}>
+                <p className="status">
+                  {from} to {to ?? "now"}
                 </p>
                 <h3>{role}</h3>
                 <p>
                   <a href={url}>{company}</a>
                 </p>
-                <p className="text">{text}</p>
-                <ul className="tools">
-                  {tools.map((tool) => (
-                    <li key={tool}>{tool}</li>
-                  ))}
-                </ul>
+                <p>{text}</p>
+                <Tools tools={tools} />
               </li>
             ))}
           </ol>
-        </section>
+        </Scene>
 
-        <section id="skills">
-          <h2>Skills</h2>
-          <p className="lead">
-            The same three layers as the drawing above. Each number is how many of {COUNTED}{" "}
-            projects use it, counted from their code.
-          </p>
-          <div className="layers">
-            {skills.map(({ layer, name, counted, also }) => (
-              <div key={layer} className={layer}>
-                <h3>{name}</h3>
-                <ul>
-                  {counted.map(({ name: skill, projects: count }) => (
-                    <li key={skill}>
-                      <span>{skill}</span>
-                      <span className="count">
-                        {count}
-                        <span className="hidden"> of {COUNTED} projects</span>
-                      </span>
-                      <span className="cells" aria-hidden="true">
-                        {Array.from({ length: COUNTED }, (_, i) => i).map((i) => (
-                          <i key={i} className={i < count ? "on" : undefined} />
-                        ))}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-                <p>Also {also.join(", ")}</p>
-              </div>
-            ))}
-          </div>
-          <p className="lead testing">
-            Around them: Playwright and Vitest for testing, Git and GitHub, Postman and Linux.
-          </p>
-        </section>
-
-        <section id="projects">
-          <h2>Projects</h2>
-          <ul className="projects">
-            {projects.map(({ name, size, text, tools, art, href }) => (
-              <li key={name}>
-                <ProjectArt art={art} />
-                <div>
-                  <h3>
-                    {href ? <a href={href}>{name}</a> : name} <small>{size}</small>
-                  </h3>
-                  <p>{text}</p>
-                  <ul className="tools">
-                    {tools.map((tool) => (
-                      <li key={tool}>{tool}</li>
-                    ))}
-                  </ul>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section id="education" className="split">
-          <h2>Education</h2>
+        <Scene id="education" side={sideOf(after + 2)} label="education-title">
+          <h2 id="education-title">Education</h2>
           {education.length === 0 ? (
-            <p className="soon">Details coming soon.</p>
+            <p className="lead">Details coming soon.</p>
           ) : (
-            <ol className="log">
+            <ol className="jobs">
               {education.map(({ title, place, years }) => (
                 <li key={title}>
-                  <p className="when">{years}</p>
+                  <p className="status">{years}</p>
                   <h3>{title}</h3>
                   <p>{place}</p>
                 </li>
               ))}
             </ol>
           )}
-        </section>
+        </Scene>
+
+        <Scene id="contact" side={sideOf(after + 3)} label="contact-title">
+          <h2 id="contact-title">Get in touch</h2>
+          <p className="lead">
+            I’m always happy to talk about a new project, an idea or a job. {profile.reply}
+          </p>
+          <ContactForm />
+          <p className="find">
+            <a href={`mailto:${profile.email}`}>{profile.email}</a>
+            <Socials />
+            <span>{profile.place}</span>
+          </p>
+        </Scene>
       </main>
-      <footer id="contact">
-        <h2>Have something to build?</h2>
-        <a className="mail" href={`mailto:${profile.email}`}>
-          {profile.email}
-        </a>
+      <footer>
         <p>
-          <a href={profile.github}>GitHub</a>
-          <a href={profile.linkedin}>LinkedIn</a>
-          <span>{profile.place}</span>
+          <strong>{profile.name}</strong>
+          MERN stack developer. Designed and built by me with Next.js and Three.js.
+        </p>
+        <p className="find">
+          {["About", "Skills", "Projects", "Experience", "Education", "Contact"].map((name) => (
+            <a key={name} href={`#${name.toLowerCase()}`}>
+              {name}
+            </a>
+          ))}
+          <a href="#top">Back to top</a>
         </p>
       </footer>
     </>

@@ -4,31 +4,26 @@ import { type KeyboardEvent, useEffect, useRef, useState } from "react";
 import { profile } from "@/content/profile";
 import { projects } from "@/content/projects";
 
-type Command = { name: string; kind: string; href?: string; copy?: string };
+const SECTIONS = ["About", "Skills", "Projects", "Experience", "Education", "Contact"];
 
-const COMMANDS: Command[] = [
-  ...["About", "Experience", "Skills", "Projects", "Education", "Contact"].map((name) => ({
-    name,
-    kind: "Section",
-    href: `#${name.toLowerCase()}`,
-  })),
-  ...projects.map(({ name, href }) => ({ name, kind: "Project", href: href ?? "#projects" })),
-  { name: "Copy my email", kind: "Action", copy: profile.email },
+const PLACES = [
+  ...SECTIONS.map((name) => ({ name, kind: "Section", href: `#${name.toLowerCase()}` })),
+  ...projects.map(({ name, id }) => ({ name, kind: "Project", href: `#${id}` })),
+  { name: "Resume", kind: "Page", href: "/resume" },
   { name: "GitHub", kind: "Link", href: profile.github },
   { name: "LinkedIn", kind: "Link", href: profile.linkedin },
+  { name: "Email me", kind: "Link", href: `mailto:${profile.email}` },
 ];
 
-/** Jump anywhere from the keyboard, as in a code editor. */
+/** Jump anywhere from the keyboard, as in a code editor. On a phone it is the menu. */
 export function CommandMenu() {
   const dialog = useRef<HTMLDialogElement>(null);
   const [query, setQuery] = useState("");
   const [picked, setPicked] = useState(0);
-  const [note, setNote] = useState("");
 
   function open() {
     setQuery("");
     setPicked(0);
-    setNote("");
     if (!dialog.current?.open) dialog.current?.showModal();
   }
 
@@ -45,22 +40,7 @@ export function CommandMenu() {
   }, []);
 
   const words = query.trim().toLowerCase();
-  const found = COMMANDS.filter(({ name, kind }) =>
-    `${name} ${kind}`.toLowerCase().includes(words),
-  );
-
-  async function run({ href, copy }: Command) {
-    if (copy) {
-      const copied = await navigator.clipboard?.writeText(copy).then(
-        () => true,
-        () => false,
-      );
-      return setNote(copied ? "Email copied" : copy);
-    }
-    dialog.current?.close();
-    if (href?.startsWith("#")) location.assign(href);
-    else if (href) window.open(href, "_blank", "noopener");
-  }
+  const found = PLACES.filter(({ name, kind }) => `${name} ${kind}`.toLowerCase().includes(words));
 
   function onKeyDown(event: KeyboardEvent) {
     const move = { ArrowDown: 1, ArrowUp: -1 }[event.key];
@@ -68,27 +48,22 @@ export function CommandMenu() {
       event.preventDefault();
       setPicked((now) => (now + move + found.length) % Math.max(found.length, 1));
     }
-    const command = found[picked];
-    if (event.key === "Enter" && command) {
+    if (event.key === "Enter") {
       event.preventDefault();
-      void run(command);
+      document.getElementById(`place-${picked}`)?.click();
     }
   }
 
   return (
     <>
       <button type="button" className="open-menu" onClick={open}>
-        Search <kbd>Ctrl K</kbd>
+        <span>Menu</span> <kbd>Ctrl K</kbd>
       </button>
       <dialog ref={dialog} aria-label="Go to" closedby="any">
         <input
-          id="command"
-          role="combobox"
+          id="place"
           aria-label="Search this site"
-          aria-expanded="true"
-          aria-controls="commands"
-          aria-activedescendant={found[picked] ? `command-${picked}` : undefined}
-          placeholder="Go to a section, project or link"
+          placeholder="Where to?"
           autoComplete="off"
           value={query}
           onChange={(event) => {
@@ -97,23 +72,22 @@ export function CommandMenu() {
           }}
           onKeyDown={onKeyDown}
         />
-        <div id="commands" role="listbox" aria-label="Results">
-          {found.map((command, index) => (
-            // biome-ignore lint/a11y/useKeyWithClickEvents: the search field handles the keys
-            <div
-              key={command.name}
-              id={`command-${index}`}
-              role="option"
-              tabIndex={-1}
-              aria-selected={index === picked}
-              onClick={() => void run(command)}
-              onPointerMove={() => setPicked(index)}
-            >
-              {command.name} <span>{command.kind}</span>
-            </div>
+        <ul>
+          {found.map(({ name, kind, href }, index) => (
+            <li key={name}>
+              <a
+                id={`place-${index}`}
+                href={href}
+                className={index === picked ? "picked" : undefined}
+                onClick={() => dialog.current?.close()}
+                onPointerMove={() => setPicked(index)}
+              >
+                {name} <span>{kind}</span>
+              </a>
+            </li>
           ))}
-        </div>
-        <p role="status">{note || (found.length === 0 ? "Nothing found" : "")}</p>
+        </ul>
+        <p role="status">{found.length === 0 ? "Nothing found" : ""}</p>
       </dialog>
     </>
   );
