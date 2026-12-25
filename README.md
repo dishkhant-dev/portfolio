@@ -1,6 +1,6 @@
 # Portfolio
 
-Dish Khant's portfolio. The patterns are inspired by Patola, the weaving that Rajkot is known for, and each one is made from a name.
+Dish Khant's portfolio. It is built with Next.js, React and TypeScript.
 
 ## Change the content
 
@@ -9,7 +9,7 @@ Dish Khant's portfolio. The patterns are inspired by Patola, the weaving that Ra
 | Experience, education, skills and links | `src/content/profile.ts` |
 | Projects, large and small | `src/content/projects.ts` |
 
-A new project needs only a new entry. Its picture is woven from its name.
+A new project needs only a new entry. Card drawings are in `src/components/project-art.tsx`; a project without one gets a plain drawing.
 
 ## Run it
 

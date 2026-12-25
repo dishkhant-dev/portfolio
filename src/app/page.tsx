@@ -1,81 +1,89 @@
-import { Cloth } from "@/components/cloth";
-import { NameLoom } from "@/components/name-loom";
-import { alsoUsed, COUNTED, education, experience, profile, skillGroups } from "@/content/profile";
+import { CommandMenu } from "@/components/command-menu";
+import { PageSpeed } from "@/components/page-speed";
+import { ProjectArt } from "@/components/project-art";
+import { Stack } from "@/components/stack";
+import { COUNTED, education, experience, profile, skills } from "@/content/profile";
 import { projects } from "@/content/projects";
 
-const NAV = [
-  ["About", "#about"],
-  ["Experience", "#experience"],
-  ["Skills", "#skills"],
-  ["Projects", "#projects"],
-  ["Education", "#education"],
-  ["Contact", "#contact"],
-] as const;
+const NAV = ["About", "Experience", "Skills", "Projects", "Education", "Contact"];
 
 export default function HomePage() {
   return (
     <>
       <header>
-        <div className="hello">
-          <nav aria-label="Main">
-            {NAV.map(([label, href]) => (
-              <a key={href} href={href}>
-                {label}
+        <nav aria-label="Main">
+          <a href="#top" className="logo" aria-label="Dish Khant, back to top">
+            DK
+          </a>
+          <div>
+            {NAV.map((name) => (
+              <a key={name} href={`#${name.toLowerCase()}`}>
+                {name}
               </a>
             ))}
-          </nav>
-          <h1>{profile.name}</h1>
-          <p className="role">
-            {profile.role} in {profile.place.split(",")[0]}. I weave the front and the back of web
-            apps into one piece.
-          </p>
-          <p className="actions">
-            <a className="button" href="#contact">
-              Contact me
-            </a>
-            <a href="#projects">See my projects</a>
-          </p>
-        </div>
-        <NameLoom owner={profile.name} />
+          </div>
+          <CommandMenu />
+        </nav>
       </header>
+      <main id="top">
+        <section className="hero">
+          <div className="intro">
+            <h1>{profile.name}</h1>
+            <p className="role">{profile.role}</p>
+            <p className="pitch">
+              I build web apps all the way through: the screen you touch, the server behind it and
+              the data underneath.
+            </p>
+            <p className="actions">
+              <a className="button" href="#projects">
+                See my projects
+              </a>
+              <a className="button quiet" href="#contact">
+                Contact me
+              </a>
+            </p>
+            <p className="now">
+              Working at {experience[0]?.company} in {profile.place}
+            </p>
+          </div>
+          <Stack />
+        </section>
 
-      <main>
-        <section id="about">
-          <h2>About me</h2>
-          <div className="about">
+        <PageSpeed />
+
+        <section id="about" className="split">
+          <h2>About</h2>
+          <div>
             <p className="big">
               I got into development because I wanted to know how websites work. Now I build them
               for work, and for myself.
             </p>
-            <div>
-              <p>
-                Most of my own projects start with something I need. I wanted free reviews of my
-                chess games, a music player without ads, and one place for my friends to follow
-                IPOs. So I built them.
-              </p>
-              <p>
-                I work mainly with Next.js, React and TypeScript, from the database to the button.
-                The cloth on this page is my nod to Patola, the weaving that Rajkot is known for.
-              </p>
-            </div>
+            <p>
+              Most of my own projects start with something I need. I wanted free reviews of my chess
+              games, a music player without ads, and one place for my friends to follow IPOs. So I
+              built them. I work mainly with Next.js, React and TypeScript.
+            </p>
           </div>
         </section>
 
-        <section id="experience" className="field">
+        <section id="experience" className="split">
           <h2>Experience</h2>
-          <ol className="jobs">
+          <ol className="log">
             {experience.map(({ role, company, url, from, to, text, tools }) => (
-              <li key={company}>
+              <li key={company} className={to ? undefined : "current"}>
                 <p className="when">
-                  {from} to {to ?? "now"}
+                  {from} – {to ?? "now"}
                 </p>
-                <div>
-                  <h3>
-                    {role}, <a href={url}>{company}</a>
-                  </h3>
-                  <p>{text}</p>
-                  <p className="tools">{tools.join(", ")}</p>
-                </div>
+                <h3>{role}</h3>
+                <p>
+                  <a href={url}>{company}</a>
+                </p>
+                <p className="text">{text}</p>
+                <ul className="tools">
+                  {tools.map((tool) => (
+                    <li key={tool}>{tool}</li>
+                  ))}
+                </ul>
               </li>
             ))}
           </ol>
@@ -84,81 +92,83 @@ export default function HomePage() {
         <section id="skills">
           <h2>Skills</h2>
           <p className="lead">
-            No made-up percentages. Each thread is as long as the number of projects I have used it
-            in, out of {COUNTED}.
+            The same three layers as the drawing above. Each number is how many of {COUNTED}{" "}
+            projects use it, counted from their code.
           </p>
-          <div className="skills">
-            {skillGroups.map((group) => (
-              <div key={group.name}>
-                <h3>{group.name}</h3>
+          <div className="layers">
+            {skills.map(({ layer, name, counted, also }) => (
+              <div key={layer} className={layer}>
+                <h3>{name}</h3>
                 <ul>
-                  {group.skills.map(({ name, projects: count }) => (
-                    <li key={name}>
-                      <span>{name}</span>
-                      <b>
+                  {counted.map(({ name: skill, projects: count }) => (
+                    <li key={skill}>
+                      <span>{skill}</span>
+                      <span className="count">
                         {count}
                         <span className="hidden"> of {COUNTED} projects</span>
-                      </b>
-                      <i style={{ width: `${(count / COUNTED) * 100}%` }} />
+                      </span>
+                      <span className="cells" aria-hidden="true">
+                        {Array.from({ length: COUNTED }, (_, i) => i).map((i) => (
+                          <i key={i} className={i < count ? "on" : undefined} />
+                        ))}
+                      </span>
                     </li>
                   ))}
                 </ul>
+                <p>Also {also.join(", ")}</p>
               </div>
             ))}
           </div>
-          <p className="also">
-            <b>I also use</b> {alsoUsed.join(", ")}.
+          <p className="lead testing">
+            Around them: Playwright and Vitest for testing, Git and GitHub, Postman and Linux.
           </p>
         </section>
 
-        <section id="projects" className="night">
+        <section id="projects">
           <h2>Projects</h2>
-          <p className="lead">
-            Large and small things I’ve made. Each one has a cloth woven from its name.
-          </p>
           <ul className="projects">
-            {projects.map(({ name, size, text, tools, year, href }) => (
+            {projects.map(({ name, size, text, tools, art, href }) => (
               <li key={name}>
-                <Cloth words={name} thread={7} still />
-                <p className="kind">
-                  <span>{size}</span>
-                  <span>{year}</span>
-                </p>
-                <h3>{href ? <a href={href}>{name}</a> : name}</h3>
-                <p>{text}</p>
-                <p className="tools">{tools.join(", ")}</p>
+                <ProjectArt art={art} />
+                <div>
+                  <h3>
+                    {href ? <a href={href}>{name}</a> : name} <small>{size}</small>
+                  </h3>
+                  <p>{text}</p>
+                  <ul className="tools">
+                    {tools.map((tool) => (
+                      <li key={tool}>{tool}</li>
+                    ))}
+                  </ul>
+                </div>
               </li>
             ))}
           </ul>
         </section>
 
-        <section id="education">
+        <section id="education" className="split">
           <h2>Education</h2>
           {education.length === 0 ? (
-            <p className="missing">
-              Dish, send me your degree, college and years, and they go here.
-            </p>
+            <p className="soon">Details coming soon.</p>
           ) : (
-            <ol className="studies">
+            <ol className="log">
               {education.map(({ title, place, years }) => (
                 <li key={title}>
+                  <p className="when">{years}</p>
                   <h3>{title}</h3>
                   <p>{place}</p>
-                  <p className="when">{years}</p>
                 </li>
               ))}
             </ol>
           )}
         </section>
       </main>
-
-      <footer id="contact" className="field">
-        <h2>Let’s talk</h2>
-        <p className="lead">About a job, a project or an idea. </p>
+      <footer id="contact">
+        <h2>Have something to build?</h2>
         <a className="mail" href={`mailto:${profile.email}`}>
           {profile.email}
         </a>
-        <p className="actions">
+        <p>
           <a href={profile.github}>GitHub</a>
           <a href={profile.linkedin}>LinkedIn</a>
           <span>{profile.place}</span>
