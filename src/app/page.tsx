@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { CommandMenu } from "@/components/command-menu";
 import { ContactForm } from "@/components/contact-form";
 import { Count } from "@/components/count";
+import { PowerButton } from "@/components/power-button";
 import { SiteNav } from "@/components/site-nav";
 import { SkillList } from "@/components/skill-list";
 import { Stage } from "@/components/stage";
@@ -9,22 +10,27 @@ import { TypedRole } from "@/components/typed-role";
 import { education, experience, profile, ribbon, stats, strengths } from "@/content/profile";
 import { projects, smallProjects } from "@/content/projects";
 
-/** The 3D model stands on one side of each section and the words on the other. */
+/** A part of the board stands on one side of each section and the words on the other. */
 function Scene({
   id,
   side,
   label,
+  part,
   children,
 }: {
   id: string;
   side: "left" | "right";
   label: string;
+  part: string;
   children: ReactNode;
 }) {
   return (
     <section id={id} data-side={side} aria-labelledby={label}>
       <div className="space" />
-      <div className="words">{children}</div>
+      <div className="words">
+        <p className="part">{part}</p>
+        {children}
+      </div>
     </section>
   );
 }
@@ -74,6 +80,7 @@ export default function HomePage() {
           <h1 id="title">
             <span>Dish</span> <span>Khant</span>
           </h1>
+          <PowerButton />
           <div className="intro">
             <div>
               <p className="available">{profile.available}</p>
@@ -97,7 +104,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <Scene id="about" side={sideOf(0)} label="about-title">
+        <Scene id="about" side={sideOf(0)} label="about-title" part="The processor">
           <h2 id="about-title">About me</h2>
           <p className="lead">{profile.about[0]}</p>
           {profile.about.slice(1).map((text) => (
@@ -163,22 +170,32 @@ export default function HomePage() {
           </ul>
         </Scene>
 
-        <Scene id="skills" side={sideOf(1)} label="skills-title">
+        <Scene id="skills" side={sideOf(1)} label="skills-title" part="The memory">
           <h2 id="skills-title">My toolkit</h2>
           <p className="lead">
-            Each tower is a skill, and its height is my own rating out of 100. Pick one to find it.
+            Three memory sticks, one chip for each skill. The number is my own rating out of 100.
+            Pick one to light it up.
           </p>
           <SkillList />
         </Scene>
 
-        <div className="ribbon">
-          <p>{ribbon.join("  /  ")}</p>
+        <div className="contacts">
+          <ul>
+            {ribbon.map((name) => (
+              <li key={name}>{name}</li>
+            ))}
+          </ul>
         </div>
 
         <div id="projects" className="projects">
           {projects.map(({ id, name, status, text, points, tools, live, code }, i) => (
-            <Scene key={id} id={id} side={sideOf(i + 2)} label={`${id}-title`}>
-              <p className="status">{status}</p>
+            <Scene
+              key={id}
+              id={id}
+              side={sideOf(i + 2)}
+              label={`${id}-title`}
+              part={`Slot ${i + 1}, ${status.toLowerCase()}`}
+            >
               <h2 id={`${id}-title`}>{name}</h2>
               <p className="lead">{text}</p>
               <ul className="points">
@@ -203,9 +220,11 @@ export default function HomePage() {
               )}
             </Scene>
           ))}
-          <Scene id="smaller" side={sideOf(after)} label="smaller-title">
+          <Scene id="smaller" side={sideOf(after)} label="smaller-title" part="The small slots">
             <h2 id="smaller-title">Smaller projects</h2>
-            <p className="lead">Things I built to practise or try an idea.</p>
+            <p className="lead">
+              Things I built to practise or try an idea. The free slots are for what comes next.
+            </p>
             <ul className="small">
               {smallProjects.map(({ name, text, tools, live, code }) => (
                 <li key={name}>
@@ -222,7 +241,12 @@ export default function HomePage() {
           </Scene>
         </div>
 
-        <Scene id="experience" side={sideOf(after + 1)} label="experience-title">
+        <Scene
+          id="experience"
+          side={sideOf(after + 1)}
+          label="experience-title"
+          part="The power supply"
+        >
           <h2 id="experience-title">Experience</h2>
           <ol className="jobs">
             {experience.map(({ role, company, url, from, to, text, tools }) => (
@@ -241,7 +265,12 @@ export default function HomePage() {
           </ol>
         </Scene>
 
-        <Scene id="education" side={sideOf(after + 2)} label="education-title">
+        <Scene
+          id="education"
+          side={sideOf(after + 2)}
+          label="education-title"
+          part="The first thing loaded"
+        >
           <h2 id="education-title">Education</h2>
           {education.length === 0 ? (
             <p className="lead">Details coming soon.</p>
@@ -258,7 +287,7 @@ export default function HomePage() {
           )}
         </Scene>
 
-        <Scene id="contact" side={sideOf(after + 3)} label="contact-title">
+        <Scene id="contact" side={sideOf(after + 3)} label="contact-title" part="The network port">
           <h2 id="contact-title">Get in touch</h2>
           <p className="lead">
             I’m always happy to talk about a new project, an idea or a job. {profile.reply}
@@ -271,19 +300,22 @@ export default function HomePage() {
           </p>
         </Scene>
       </main>
-      <footer>
-        <p>
-          <strong>{profile.name}</strong>
-          MERN stack developer. Designed and built by me with Next.js and Three.js.
-        </p>
-        <p className="find">
-          {["About", "Skills", "Projects", "Experience", "Education", "Contact"].map((name) => (
-            <a key={name} href={`#${name.toLowerCase()}`}>
-              {name}
-            </a>
-          ))}
-          <a href="#top">Back to top</a>
-        </p>
+      <footer id="end">
+        <p className="closing">That was the whole board.</p>
+        <div>
+          <p>
+            <strong>{profile.name}</strong>
+            MERN stack developer. Designed and built by me with Next.js and Three.js.
+          </p>
+          <p className="find">
+            {["About", "Skills", "Projects", "Experience", "Education", "Contact"].map((name) => (
+              <a key={name} href={`#${name.toLowerCase()}`}>
+                {name}
+              </a>
+            ))}
+            <a href="#top">Back to top</a>
+          </p>
+        </div>
       </footer>
     </>
   );

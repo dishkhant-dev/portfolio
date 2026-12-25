@@ -19,7 +19,7 @@ export function SkillList() {
   return (
     <div className="skills" onPointerLeave={() => setChosen(-1)}>
       {skillGroups.map(({ name, skills }) => (
-        <div key={name}>
+        <div key={name} data-group>
           <h3>{name}</h3>
           <ul>
             {skills.map((skill) => {

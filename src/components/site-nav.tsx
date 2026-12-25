@@ -21,7 +21,8 @@ export function SiteNav() {
       },
       { rootMargin: "-45% 0px -50% 0px" },
     );
-    for (const section of document.querySelectorAll("section[id]")) observer.observe(section);
+    for (const section of document.querySelectorAll("section[id], footer[id]"))
+      observer.observe(section);
     return () => observer.disconnect();
   }, []);
 

@@ -1,11 +1,11 @@
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
-import { Archivo, Geist_Mono } from "next/font/google";
+import { Geist_Mono, Saira } from "next/font/google";
 import type { ReactNode } from "react";
 import "./globals.css";
 
-const sans = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--sans" });
+const sans = Saira({ subsets: ["latin"], axes: ["wdth"], variable: "--sans" });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--mono" });
 
 export const metadata: Metadata = {
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     "Dish Khant is a full stack developer in Rajkot, Gujarat, who builds fast web apps with Next.js, React, Express.js, Node.js and MongoDB. See skills, projects and experience.",
 };
 
-export const viewport: Viewport = { themeColor: "#0b1022", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#03130f", colorScheme: "dark" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

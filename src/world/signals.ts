@@ -5,4 +5,6 @@ export const signals = {
   /** When a message was sent, from `performance.now()`. */
   sentAt: Number.NEGATIVE_INFINITY,
   motion: true,
+  /** True once the visitor has switched the board on. */
+  power: false,
 };
