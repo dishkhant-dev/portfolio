@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { type CSSProperties, useEffect, useState } from "react";
 import { skillGroups } from "@/content/profile";
 import { signals } from "@/world/signals";
 
-/** Point at a skill, tap it or tab to it, and its tower lights up in the 3D city. */
+/** Point at a skill, tap it or tab to it, and its key goes down on the 3D keyboard. */
 export function SkillList() {
   const [chosen, setChosen] = useState(-1);
 
@@ -35,6 +35,7 @@ export function SkillList() {
                     onClick={() => setChosen(mine)}
                   >
                     {skill.name}
+                    <span className="level" style={{ "--level": skill.level } as CSSProperties} />
                     <span>{skill.level}</span>
                   </button>
                 </li>

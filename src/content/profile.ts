@@ -5,8 +5,6 @@ export const profile = {
   email: "dish.khant.dev@gmail.com",
   github: "https://github.com/dishkhant-dev",
   linkedin: "https://www.linkedin.com/in/dish-khant-92558634b/",
-  /** The small text on the processor. */
-  etched: ["Full Stack Developer", "Next.js  React  Node.js  MongoDB", "Rajkot, India"],
   available: "Available for freelance work",
   reply: "I reply within 24 hours.",
   intro:

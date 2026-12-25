@@ -8,24 +8,17 @@ Dish Khant's portfolio. It is built with Next.js, React and TypeScript.
 |---|---|
 | About, skills, experience, education and links | `src/content/profile.ts` |
 | Projects, large and small | `src/content/projects.ts` |
-| The live screen on a project's card | `src/world/parts/screens.ts` |
+| The 3D picture of each section | `src/world/scenes/` |
 
-A new project needs only a new entry. A small one goes into a small slot. A large one gets its own card on the board and its own stop on the page. Until you draw a live screen for a large project, its card shows a terminal.
+A new project needs only a new entry. A small one gets a shirt on the rail. A large one gets its own stop on the page. Until you make a picture for a large project, the page shows its name in 3D.
 
 The resume at `/resume` is made from the same content.
 
-## The 3D board
+## The pictures
 
-The page is one trip over a circuit board. Each section is a part of the board.
+The page looks like an old blue code editor. Every 3D picture is drawn with letters only, and the letters come from the real code of this site.
 
-| Section | Part | File in `src/world/parts` |
-|---|---|---|
-| Home and About | Processor | `processor.ts` |
-| Skills | Memory sticks | `memory.ts` |
-| Large projects | Expansion cards | `cards.ts`, `screens.ts` |
-| Smaller projects, experience, education, contact | Small slots, capacitors, ROM chip, network port | `others.ts` |
-
-`src/world/layout.ts` says where each part is and where the camera stops. `board.ts` draws the board and its lines, `materials.ts` holds the colours, and `world.ts` moves the camera as the page scrolls. It uses Three.js. The page also works without it.
+`src/world/text-mode.ts` does this. It draws the 3D scene very small, looks at six points for each letter, and picks the letter with the closest shape. `world.ts` chooses the scene for the scroll position and moves the camera. It uses Three.js. The page also works without it.
 
 ## Contact form
 

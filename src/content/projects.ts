@@ -1,4 +1,4 @@
-export type ScreenName = "chess" | "music" | "calendar" | "candles" | "terminal";
+export type Picture = "chess" | "record" | "bell" | "candles" | "shirts";
 
 export type Project = {
   /** Used in the address, such as /#socketmate. */
@@ -8,13 +8,13 @@ export type Project = {
   text: string;
   points: string[];
   tools: string[];
-  /** What its card shows, from `src/world/parts/screens.ts`. Without one it shows a terminal. */
-  screen?: ScreenName;
+  /** Its moving 3D picture, from `src/world/scenes`. Without one it shows the name in 3D. */
+  picture?: Picture;
   live?: string;
   code?: string;
 };
 
-/** Large projects. Each one is a card on the board. To add one, add it here. */
+/** Large projects. Each one gets its own 3D picture and its own stop. To add one, add it here. */
 export const projects: Project[] = [
   {
     id: "socketmate",
@@ -27,7 +27,7 @@ export const projects: Project[] = [
       "Reviews games from other sites too, and charts your rating",
     ],
     tools: ["Next.js", "Socket.IO", "Express.js", "Prisma", "Stockfish"],
-    screen: "chess",
+    picture: "chess",
   },
   {
     id: "yo-music",
@@ -40,7 +40,7 @@ export const projects: Project[] = [
       "Uploads whole folders and reads each song’s details",
     ],
     tools: ["Next.js", "TypeScript", "Drizzle", "Cloudflare R2", "PWA"],
-    screen: "music",
+    picture: "record",
   },
   {
     id: "ipo-daybook",
@@ -53,7 +53,7 @@ export const projects: Project[] = [
       "Sends alerts to your phone and makes a backup every night",
     ],
     tools: ["Next.js", "TypeScript", "Turso", "Web push", "Playwright"],
-    screen: "calendar",
+    picture: "bell",
   },
   {
     id: "swingos",
@@ -66,11 +66,11 @@ export const projects: Project[] = [
       "Never places an order by itself. I do that by hand",
     ],
     tools: ["Next.js", "TypeScript", "Bun", "SQLite"],
-    screen: "candles",
+    picture: "candles",
   },
 ];
 
-/** Small projects. They are small sticks on the board. */
+/** Small projects. Each one is a shirt on the rail. */
 export const smallProjects: Pick<Project, "name" | "text" | "tools" | "live" | "code">[] = [
   {
     name: "Shop.co",

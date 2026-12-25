@@ -30,15 +30,8 @@ function tone(from: number, to: number, length: number, loud: number, kind: Osci
 }
 
 export const sounds = {
-  power() {
-    tone(48, 190, 1.8, 0.35, "sawtooth");
-    tone(700, 2400, 1.2, 0.05, "sine");
-  },
   arrive() {
-    tone(320, 640, 0.16, 0.09, "sine");
-    tone(1900, 1200, 0.05, 0.05, "square");
-  },
-  send() {
-    tone(420, 2600, 0.8, 0.12, "triangle");
+    tone(660, 660, 0.05, 0.05, "square");
+    tone(990, 990, 0.12, 0.04, "square");
   },
 };
